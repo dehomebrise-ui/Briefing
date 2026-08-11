@@ -1,0 +1,1441 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Briefing de Projeto — AptoLab Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+/* ── RESET & BASE ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --green: #4A7C59; --green2: #3D6B4A; --green-light: #E8F0E8;
+  --border: #C8D8C8; --bg: #FFFFFF; --bg2: #F4F6F4; --bg3: #EDF2ED;
+  --ink: #2D3A2D; --ink2: #5A6B5A; --ink3: #8A9A8A;
+  --red: #C0392B; --red-light: #FDECEA;
+  --shadow: 0 2px 12px rgba(74,124,89,0.1);
+  --radius: 10px;
+  --font: 'Inter', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg2);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--bg);
+  border-bottom: 3px solid var(--green);
+  padding: 1.5rem 2rem;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 16px rgba(74,124,89,0.12);
+}
+.header-inner {
+  max-width: 860px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 0.75rem; }
+.brand-icon {
+  width: 40px; height: 40px; border-radius: 8px;
+  background: var(--green); display: flex; align-items: center; justify-content: center;
+}
+.brand-icon i { color: #fff; font-size: 1.1rem; }
+.brand-name { font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+.brand-sub { font-size: 0.72rem; color: var(--ink2); }
+.header-badge {
+  background: var(--green-light); color: var(--green2);
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 20px;
+  border: 1px solid var(--border);
+}
+
+/* ── PROGRESS BAR ── */
+.progress-wrap {
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  padding: 0.75rem 2rem;
+  position: sticky; top: 73px; z-index: 99;
+}
+.progress-inner { max-width: 860px; margin: 0 auto; }
+.progress-steps {
+  display: flex; align-items: center; gap: 0;
+}
+.step-item {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-size: 0.68rem; font-weight: 600; color: var(--ink3);
+  cursor: pointer; transition: color 0.2s;
+  white-space: nowrap;
+}
+.step-item.active { color: var(--green); }
+.step-item.done { color: var(--green2); }
+.step-dot {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid var(--border); background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.6rem; font-weight: 700; color: var(--ink3);
+  transition: all 0.2s; flex-shrink: 0;
+}
+.step-item.active .step-dot { border-color: var(--green); background: var(--green); color: #fff; }
+.step-item.done .step-dot { border-color: var(--green2); background: var(--green2); color: #fff; }
+.step-line { flex: 1; height: 2px; background: var(--border); margin: 0 0.3rem; min-width: 20px; }
+.step-line.done { background: var(--green2); }
+
+/* ── MAIN LAYOUT ── */
+.main { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+/* ── SECTION ── */
+.form-section {
+  background: var(--bg); border-radius: var(--radius);
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+  margin-bottom: 1.5rem; overflow: hidden;
+  display: none;
+}
+.form-section.active { display: block; }
+
+.section-header {
+  padding: 1.4rem 1.8rem 1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 1rem;
+}
+.section-icon {
+  width: 42px; height: 42px; border-radius: 8px;
+  background: var(--green-light); display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.section-icon i { color: var(--green); font-size: 1.1rem; }
+.section-title { font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+.section-desc { font-size: 0.78rem; color: var(--ink2); margin-top: 0.2rem; }
+.section-body { padding: 1.5rem 1.8rem; }
+
+/* ── FORM FIELDS ── */
+.field-group { margin-bottom: 1.4rem; }
+.field-group:last-child { margin-bottom: 0; }
+.field-label {
+  display: block; font-size: 0.78rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 0.45rem;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.field-label .req { color: var(--red); font-size: 0.7rem; }
+.field-hint { font-size: 0.68rem; color: var(--ink3); margin-bottom: 0.45rem; }
+
+input[type="text"], input[type="email"], input[type="tel"],
+input[type="number"], textarea, select {
+  width: 100%; padding: 0.65rem 0.9rem;
+  border: 1.5px solid var(--border); border-radius: 7px;
+  font-family: var(--font); font-size: 0.85rem; color: var(--ink);
+  background: var(--bg); transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(74,124,89,0.12);
+}
+input::placeholder, textarea::placeholder { color: var(--ink3); }
+textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.field-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+/* ── CHECKBOX GRID ── */
+.check-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.6rem;
+}
+.check-item {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.6rem 0.8rem; border-radius: 7px;
+  border: 1.5px solid var(--border); background: var(--bg);
+  cursor: pointer; transition: all 0.15s; user-select: none;
+}
+.check-item:hover { border-color: var(--green); background: var(--green-light); }
+.check-item.selected { border-color: var(--green); background: var(--green-light); }
+.check-item input[type="checkbox"] { display: none; }
+.check-box {
+  width: 18px; height: 18px; border-radius: 4px;
+  border: 2px solid var(--border); background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all 0.15s;
+}
+.check-item.selected .check-box { border-color: var(--green); background: var(--green); }
+.check-item.selected .check-box::after {
+  content: '✓'; color: #fff; font-size: 0.65rem; font-weight: 700;
+}
+.check-label { font-size: 0.82rem; color: var(--ink); font-weight: 500; }
+.check-sub { font-size: 0.68rem; color: var(--ink2); display: block; }
+
+/* ── RADIO BUTTONS ── */
+.radio-group { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.radio-item {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.55rem 1rem; border-radius: 7px;
+  border: 1.5px solid var(--border); background: var(--bg);
+  cursor: pointer; transition: all 0.15s; user-select: none;
+}
+.radio-item:hover { border-color: var(--green); background: var(--green-light); }
+.radio-item.selected { border-color: var(--green); background: var(--green-light); }
+.radio-item input[type="radio"] { display: none; }
+.radio-dot {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid var(--border); background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all 0.15s;
+}
+.radio-item.selected .radio-dot { border-color: var(--green); background: var(--green); }
+.radio-item.selected .radio-dot::after {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff;
+}
+.radio-label { font-size: 0.82rem; color: var(--ink); font-weight: 500; }
+
+/* ── STYLE CARDS (Bloco 1) ── */
+.style-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem;
+}
+.style-card {
+  border: 2px solid var(--border); border-radius: 8px;
+  overflow: hidden; cursor: pointer; transition: all 0.2s;
+  position: relative;
+}
+.style-card:hover { border-color: var(--green); transform: translateY(-2px); box-shadow: var(--shadow); }
+.style-card.selected { border-color: var(--green); box-shadow: 0 0 0 3px rgba(74,124,89,0.2); }
+.style-card.partial { border-color: #C8A84B; box-shadow: 0 0 0 3px rgba(200,168,75,0.2); }
+.style-card.rejected { border-color: var(--border); opacity: 0.5; }
+.style-img-wrap { width: 100%; height: 110px; overflow: hidden; position: relative; }
+.style-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.style-badge {
+  position: absolute; top: 8px; left: 8px;
+  background: var(--green); color: #fff;
+  font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 3px;
+}
+.style-body { padding: 0.7rem 0.8rem 0.6rem; }
+.style-name { font-size: 0.78rem; font-weight: 700; color: var(--ink); margin-bottom: 0.2rem; }
+.style-tag { font-size: 0.62rem; color: var(--ink2); font-style: italic; margin-bottom: 0.6rem; }
+.style-options { display: flex; flex-direction: column; gap: 0.3rem; }
+.style-opt {
+  display: flex; align-items: center; gap: 0.45rem;
+  padding: 0.3rem 0.5rem; border-radius: 5px;
+  border: 1px solid var(--border); background: var(--bg);
+  cursor: pointer; transition: all 0.15s; font-size: 0.7rem; color: var(--ink);
+}
+.style-opt:hover { border-color: var(--green); background: var(--green-light); }
+.style-opt.active-opt { border-color: var(--green); background: var(--green-light); font-weight: 600; }
+.style-opt.active-partial { border-color: #C8A84B; background: #FFF8E8; font-weight: 600; }
+.style-opt.active-no { border-color: #ccc; background: #f5f5f5; color: var(--ink3); }
+.opt-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 1.5px solid var(--border); flex-shrink: 0;
+}
+.style-opt.active-opt .opt-dot { border-color: var(--green); background: var(--green); }
+.style-opt.active-partial .opt-dot { border-color: #C8A84B; background: #C8A84B; }
+.style-opt.active-no .opt-dot { border-color: #ccc; background: #ccc; }
+
+/* ── PALETA DE CORES ── */
+.palette-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem;
+}
+.palette-card {
+  border: 2px solid var(--border); border-radius: 8px;
+  padding: 0.8rem; cursor: pointer; transition: all 0.2s;
+}
+.palette-card:hover { border-color: var(--green); background: var(--green-light); }
+.palette-card.selected { border-color: var(--green); background: var(--green-light); box-shadow: 0 0 0 3px rgba(74,124,89,0.15); }
+.swatch-row { display: flex; gap: 3px; height: 20px; border-radius: 4px; overflow: hidden; margin-bottom: 0.5rem; }
+.swatch { flex: 1; border-radius: 2px; }
+.palette-name { font-size: 0.75rem; font-weight: 700; color: var(--ink); margin-bottom: 0.15rem; }
+.palette-desc { font-size: 0.62rem; color: var(--ink2); line-height: 1.4; margin-bottom: 0.5rem; }
+.palette-note {
+  width: 100%; border: none; border-bottom: 1px solid var(--border);
+  background: transparent; font-family: var(--font); font-size: 0.65rem;
+  color: var(--ink); padding: 0.2rem 0; outline: none;
+}
+.palette-note::placeholder { color: var(--ink3); }
+.palette-check {
+  display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.4rem;
+}
+.palette-check .check-box { width: 14px; height: 14px; border-radius: 3px; }
+.palette-card.selected .check-box { border-color: var(--green); background: var(--green); }
+.palette-card.selected .check-box::after { content: '✓'; color: #fff; font-size: 0.55rem; font-weight: 700; }
+.palette-check-label { font-size: 0.65rem; color: var(--ink2); font-style: italic; }
+
+/* ── ESCALA DE OUSADIA ── */
+.scale-wrap { padding: 0.5rem 0; }
+.scale-track {
+  display: flex; align-items: center; gap: 0; position: relative;
+  margin-bottom: 0.8rem;
+}
+.scale-connector { flex: 1; height: 3px; background: var(--border); }
+.scale-connector.filled { background: var(--green); }
+.scale-btn {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 2.5px solid var(--border); background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; font-weight: 700; color: var(--ink3);
+  cursor: pointer; transition: all 0.2s; flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+.scale-btn:hover { border-color: var(--green); color: var(--green); transform: scale(1.1); }
+.scale-btn.selected { border-color: var(--green); background: var(--green); color: #fff; box-shadow: 0 3px 12px rgba(74,124,89,0.35); }
+.scale-labels { display: flex; justify-content: space-between; }
+.scale-label { font-size: 0.65rem; color: var(--ink2); text-align: center; max-width: 80px; line-height: 1.3; }
+.scale-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin-top: 1rem; }
+.scale-card {
+  background: var(--bg2); border: 1.5px solid var(--border); border-radius: 7px;
+  padding: 0.6rem 0.7rem; transition: all 0.2s;
+}
+.scale-card.selected { border-color: var(--green); background: var(--green-light); }
+.scale-card-num { font-size: 0.65rem; font-weight: 700; color: var(--green); margin-bottom: 0.2rem; }
+.scale-card-title { font-size: 0.68rem; font-weight: 700; color: var(--ink); margin-bottom: 0.2rem; line-height: 1.2; }
+.scale-card-desc { font-size: 0.6rem; color: var(--ink2); line-height: 1.35; }
+.scale-bar { height: 3px; border-radius: 2px; background: var(--green); margin-top: 0.4rem; }
+
+/* ── ESCOPO DE OBRA ── */
+.scope-table { width: 100%; border-collapse: collapse; }
+.scope-table th {
+  background: var(--bg3); padding: 0.5rem 0.7rem;
+  font-size: 0.68rem; font-weight: 700; color: var(--ink2);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  text-align: left; border-bottom: 2px solid var(--border);
+}
+.scope-table th:not(:first-child) { text-align: center; width: 80px; }
+.scope-table td {
+  padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink); vertical-align: middle;
+}
+.scope-table tr:nth-child(even) td { background: var(--bg2); }
+.scope-table tr:hover td { background: var(--green-light); }
+.scope-table td:not(:first-child) { text-align: center; }
+.scope-radio {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid var(--border); background: var(--bg);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.15s; margin: 0 auto;
+}
+.scope-radio.checked { border-color: var(--green); background: var(--green); }
+.scope-radio.checked::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.scope-obs {
+  width: 100%; border: none; border-bottom: 1px solid var(--border);
+  background: transparent; font-family: var(--font); font-size: 0.7rem;
+  color: var(--ink); padding: 0.15rem 0; outline: none; min-width: 80px;
+}
+.scope-section-title {
+  font-size: 0.72rem; font-weight: 700; color: var(--green);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 0.6rem 0.7rem 0.3rem; background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 0.4rem;
+}
+
+/* ── NOTES AREA ── */
+.notes-area {
+  background: var(--bg2); border: 1.5px solid var(--border);
+  border-radius: 8px; padding: 1rem 1.2rem;
+}
+.notes-prompt {
+  font-size: 0.72rem; font-weight: 600; color: var(--green);
+  margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.4rem;
+}
+.notes-prompt i { font-size: 0.7rem; }
+.notes-hint { font-size: 0.65rem; color: var(--ink2); margin-bottom: 0.6rem; }
+.notes-lines { display: flex; flex-direction: column; gap: 0; }
+.note-line-input {
+  width: 100%; border: none; border-bottom: 1px solid rgba(74,124,89,0.25);
+  background: transparent; font-family: var(--font); font-size: 0.82rem;
+  color: var(--ink); padding: 0.5rem 0; outline: none; line-height: 1.5;
+}
+.note-line-input::placeholder { color: var(--ink3); font-style: italic; }
+
+/* ── NAVIGATION BUTTONS ── */
+.nav-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 1.8rem; border-top: 1px solid var(--border);
+  background: var(--bg2);
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.65rem 1.4rem; border-radius: 7px;
+  font-family: var(--font); font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; border: none; outline: none;
+}
+.btn-prev {
+  background: var(--bg); border: 1.5px solid var(--border); color: var(--ink2);
+}
+.btn-prev:hover { border-color: var(--green); color: var(--green); }
+.btn-next {
+  background: var(--green); color: #fff;
+  box-shadow: 0 2px 10px rgba(74,124,89,0.3);
+}
+.btn-next:hover { background: var(--green2); transform: translateY(-1px); }
+.btn-submit {
+  background: var(--green); color: #fff;
+  box-shadow: 0 2px 10px rgba(74,124,89,0.3);
+  padding: 0.75rem 2rem; font-size: 0.9rem;
+}
+.btn-submit:hover { background: var(--green2); transform: translateY(-1px); }
+.nav-step-info { font-size: 0.72rem; color: var(--ink3); }
+
+/* ── SUCCESS SCREEN ── */
+.success-screen {
+  display: none; text-align: center; padding: 4rem 2rem;
+  background: var(--bg); border-radius: var(--radius);
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.success-screen.show { display: block; }
+.success-icon {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--green-light); border: 3px solid var(--green);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.5rem;
+}
+.success-icon i { font-size: 2rem; color: var(--green); }
+.success-title { font-size: 1.6rem; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; }
+.success-desc { font-size: 0.88rem; color: var(--ink2); max-width: 480px; margin: 0 auto 2rem; line-height: 1.6; }
+.success-steps { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.success-step {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 0.8rem 1.2rem; text-align: center; min-width: 140px;
+}
+.success-step-num { font-size: 1.2rem; font-weight: 700; color: var(--green); }
+.success-step-text { font-size: 0.72rem; color: var(--ink2); margin-top: 0.2rem; }
+
+/* ── DIVIDER ── */
+.field-divider { height: 1px; background: var(--border); margin: 1.2rem 0; }
+
+/* ── REQUIRED INDICATOR ── */
+.required-note { font-size: 0.65rem; color: var(--ink3); margin-bottom: 1rem; }
+.required-note span { color: var(--red); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .style-grid { grid-template-columns: 1fr 1fr; }
+  .palette-grid { grid-template-columns: 1fr 1fr; }
+  .scale-cards { grid-template-columns: 1fr; }
+  .field-row, .field-row-3 { grid-template-columns: 1fr; }
+  .check-grid { grid-template-columns: 1fr 1fr; }
+  .header-badge { display: none; }
+}
+@media (max-width: 480px) {
+  .style-grid { grid-template-columns: 1fr; }
+  .palette-grid { grid-template-columns: 1fr; }
+  .check-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon"><i class="fas fa-drafting-compass"></i></div>
+      <div>
+        <div class="brand-name">AptoLab Studio</div>
+        <div class="brand-sub">DHB Engenharia</div>
+      </div>
+    </div>
+    <div class="header-badge"><i class="fas fa-clipboard-list" style="margin-right:5px;"></i>Briefing de Projeto</div>
+  </div>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-steps" id="progressSteps">
+      <div class="step-item active" onclick="goToStep(0)" data-step="0">
+        <div class="step-dot">1</div><span>Imóvel</span>
+      </div>
+      <div class="step-line" id="line-0"></div>
+      <div class="step-item" onclick="goToStep(1)" data-step="1">
+        <div class="step-dot">2</div><span>Estilo</span>
+      </div>
+      <div class="step-line" id="line-1"></div>
+      <div class="step-item" onclick="goToStep(2)" data-step="2">
+        <div class="step-dot">3</div><span>Cores</span>
+      </div>
+      <div class="step-line" id="line-2"></div>
+      <div class="step-item" onclick="goToStep(3)" data-step="3">
+        <div class="step-dot">4</div><span>Materiais</span>
+      </div>
+      <div class="step-line" id="line-3"></div>
+      <div class="step-item" onclick="goToStep(4)" data-step="4">
+        <div class="step-dot">5</div><span>Ousadia</span>
+      </div>
+      <div class="step-line" id="line-4"></div>
+      <div class="step-item" onclick="goToStep(5)" data-step="5">
+        <div class="step-dot">6</div><span>Escopo</span>
+      </div>
+      <div class="step-line" id="line-5"></div>
+      <div class="step-item" onclick="goToStep(6)" data-step="6">
+        <div class="step-dot">7</div><span>Notas</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ══════════════════════════════════════════════════════════════
+     SEÇÃO 0 — DADOS DO IMÓVEL
+══════════════════════════════════════════════════════════════ -->
+<section class="form-section active" id="section-0">
+  <div class="section-header">
+    <div class="section-icon"><i class="fas fa-home"></i></div>
+    <div>
+      <div class="section-title">Dados do Imóvel</div>
+      <div class="section-desc">Informações básicas sobre o imóvel que será reformado ou decorado.</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <p class="required-note">Campos marcados com <span>*</span> são obrigatórios.</p>
+
+    <div class="field-group">
+      <label class="field-label">Nome completo <span class="req">*</span></label>
+      <input type="text" id="nome" placeholder="Seu nome completo" required/>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <label class="field-label">E-mail <span class="req">*</span></label>
+        <input type="email" id="email" placeholder="seu@email.com" required/>
+      </div>
+      <div class="field-group">
+        <label class="field-label">WhatsApp <span class="req">*</span></label>
+        <input type="tel" id="whatsapp" placeholder="(11) 99999-9999" required/>
+      </div>
+    </div>
+
+    <div class="field-divider"></div>
+
+    <div class="field-group">
+      <label class="field-label">Endereço do imóvel <span class="req">*</span></label>
+      <input type="text" id="endereco" placeholder="Rua / Avenida, Número, Complemento" required/>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <label class="field-label">Bairro</label>
+        <input type="text" id="bairro" placeholder="Bairro"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Cidade / Estado</label>
+        <input type="text" id="cidade" placeholder="São Paulo / SP"/>
+      </div>
+    </div>
+
+    <div class="field-row-3">
+      <div class="field-group">
+        <label class="field-label">Metragem (m²) <span class="req">*</span></label>
+        <input type="number" id="metragem" placeholder="Ex: 65" min="10" max="500"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Dormitórios <span class="req">*</span></label>
+        <input type="number" id="dormitorios" placeholder="Ex: 2" min="0" max="10"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Suítes</label>
+        <input type="number" id="suites" placeholder="Ex: 1" min="0" max="10"/>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <label class="field-label">Tipo do imóvel <span class="req">*</span></label>
+        <div class="radio-group" id="tipo-imovel">
+          <div class="radio-item" onclick="selectRadio('tipo-imovel', this)">
+            <input type="radio" name="tipo" value="novo"/><div class="radio-dot"></div>
+            <span class="radio-label">Novo / Recém-entregue</span>
+          </div>
+          <div class="radio-item" onclick="selectRadio('tipo-imovel', this)">
+            <input type="radio" name="tipo" value="usado"/><div class="radio-dot"></div>
+            <span class="radio-label">Usado</span>
+          </div>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Objetivo principal <span class="req">*</span></label>
+        <div class="radio-group" id="objetivo">
+          <div class="radio-item" onclick="selectRadio('objetivo', this)">
+            <input type="radio" name="objetivo" value="moradia"/><div class="radio-dot"></div>
+            <span class="radio-label">Moradia própria</span>
+          </div>
+          <div class="radio-item" onclick="selectRadio('objetivo', this)">
+            <input type="radio" name="objetivo" value="airbnb"/><div class="radio-dot"></div>
+            <span class="radio-label">Locação / Airbnb</span>
+          </div>
+          <div class="radio-item" onclick="selectRadio('objetivo', this)">
+            <input type="radio" name="objetivo" value="revenda"/><div class="radio-dot"></div>
+            <span class="radio-label">Revenda / Valorização</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Nome do condomínio (opcional)</label>
+      <input type="text" id="condominio" placeholder="Ex: Edifício Jardins"/>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <div></div>
+    <div class="nav-step-info">Passo 1 de 7</div>
+    <button class="btn btn-next" onclick="nextStep()">Próximo <i class="fas fa-arrow-right"></i></button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SEÇÃO 1 — ESTILO VISUAL
+══════════════════════════════════════════════════════════════ -->
+<section class="form-section" id="section-1">
+  <div class="section-header">
+    <div class="section-icon"><i class="fas fa-paint-brush"></i></div>
+    <div>
+      <div class="section-title">Bloco 1 — Estilo Visual</div>
+      <div class="section-desc">Analise cada estilo e marque sua identificação. Você pode selecionar mais de um.</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="style-grid" id="styleGrid">
+
+      <!-- Estilo 01 -->
+      <div class="style-card" data-style="01">
+        <div class="style-img-wrap">
+          <img src="../../presentation/briefing-aptolab/assets/image1.png" alt="Moderno Contemporâneo" onerror="this.style.background='#E8F0E8';this.style.display='block';"/>
+          <div class="style-badge">01</div>
+        </div>
+        <div class="style-body">
+          <div class="style-name">Moderno Contemporâneo</div>
+          <div class="style-tag">Sofisticado, leve e funcional</div>
+          <div class="style-options">
+            <div class="style-opt" onclick="selectStyleOpt(this,'01','yes')"><div class="opt-dot"></div>Gostei muito</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'01','partial')"><div class="opt-dot"></div>Talvez</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'01','no')"><div class="opt-dot"></div>Não é meu estilo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estilo 02 -->
+      <div class="style-card" data-style="02">
+        <div class="style-img-wrap">
+          <img src="../../presentation/briefing-aptolab/assets/image2.png" alt="Moderno Orgânico" onerror="this.style.background='#E8F0E8';"/>
+          <div class="style-badge">02</div>
+        </div>
+        <div class="style-body">
+          <div class="style-name">Moderno Orgânico</div>
+          <div class="style-tag">Natural, acolhedor e sensorial</div>
+          <div class="style-options">
+            <div class="style-opt" onclick="selectStyleOpt(this,'02','yes')"><div class="opt-dot"></div>Gostei muito</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'02','partial')"><div class="opt-dot"></div>Talvez</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'02','no')"><div class="opt-dot"></div>Não é meu estilo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estilo 03 -->
+      <div class="style-card" data-style="03">
+        <div class="style-img-wrap">
+          <img src="../../presentation/briefing-aptolab/assets/image3.png" alt="Tropical Brasileiro" onerror="this.style.background='#E8F0E8';"/>
+          <div class="style-badge">03</div>
+        </div>
+        <div class="style-body">
+          <div class="style-name">Tropical Brasileiro</div>
+          <div class="style-tag">Brasilidade sofisticada · Resort boutique</div>
+          <div class="style-options">
+            <div class="style-opt" onclick="selectStyleOpt(this,'03','yes')"><div class="opt-dot"></div>Gostei muito</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'03','partial')"><div class="opt-dot"></div>Talvez</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'03','no')"><div class="opt-dot"></div>Não é meu estilo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estilo 04 -->
+      <div class="style-card" data-style="04">
+        <div class="style-img-wrap">
+          <img src="../../presentation/briefing-aptolab/assets/image4.png" alt="Escandinavo" onerror="this.style.background='#E8F0E8';"/>
+          <div class="style-badge">04</div>
+        </div>
+        <div class="style-body">
+          <div class="style-name">Escandinavo</div>
+          <div class="style-tag">Funcionalidade nórdica · Leveza</div>
+          <div class="style-options">
+            <div class="style-opt" onclick="selectStyleOpt(this,'04','yes')"><div class="opt-dot"></div>Gostei muito</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'04','partial')"><div class="opt-dot"></div>Talvez</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'04','no')"><div class="opt-dot"></div>Não é meu estilo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estilo 05 -->
+      <div class="style-card" data-style="05">
+        <div class="style-img-wrap">
+          <img src="../../presentation/briefing-aptolab/assets/image5.png" alt="Japandi" onerror="this.style.background='#E8F0E8';"/>
+          <div class="style-badge">05</div>
+        </div>
+        <div class="style-body">
+          <div class="style-name">Japandi</div>
+          <div class="style-tag">Minimalismo emocional · Wabi-sabi</div>
+          <div class="style-options">
+            <div class="style-opt" onclick="selectStyleOpt(this,'05','yes')"><div class="opt-dot"></div>Gostei muito</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'05','partial')"><div class="opt-dot"></div>Talvez</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'05','no')"><div class="opt-dot"></div>Não é meu estilo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estilo 06 -->
+      <div class="style-card" data-style="06">
+        <div class="style-img-wrap">
+          <img src="../../presentation/briefing-aptolab/assets/image6.png" alt="Industrial Soft" onerror="this.style.background='#E8F0E8';"/>
+          <div class="style-badge">06</div>
+        </div>
+        <div class="style-body">
+          <div class="style-name">Industrial Soft</div>
+          <div class="style-tag">Urbano sofisticado · Cosmopolita</div>
+          <div class="style-options">
+            <div class="style-opt" onclick="selectStyleOpt(this,'06','yes')"><div class="opt-dot"></div>Gostei muito</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'06','partial')"><div class="opt-dot"></div>Talvez</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'06','no')"><div class="opt-dot"></div>Não é meu estilo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estilo 07 -->
+      <div class="style-card" data-style="07">
+        <div class="style-img-wrap">
+          <img src="../../presentation/briefing-aptolab/assets/image7.png" alt="Boho Chic Natural" onerror="this.style.background='#E8F0E8';"/>
+          <div class="style-badge">07</div>
+        </div>
+        <div class="style-body">
+          <div class="style-name">Boho Chic Natural</div>
+          <div class="style-tag">Acolhedor, artístico e sensorial</div>
+          <div class="style-options">
+            <div class="style-opt" onclick="selectStyleOpt(this,'07','yes')"><div class="opt-dot"></div>Gostei muito</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'07','partial')"><div class="opt-dot"></div>Talvez</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'07','no')"><div class="opt-dot"></div>Não é meu estilo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estilo 08 -->
+      <div class="style-card" data-style="08">
+        <div class="style-img-wrap">
+          <img src="../../presentation/briefing-aptolab/assets/image8.png" alt="Quiet Luxury Natural" onerror="this.style.background='#E8F0E8';"/>
+          <div class="style-badge">08</div>
+        </div>
+        <div class="style-body">
+          <div class="style-name">Quiet Luxury Natural</div>
+          <div class="style-tag">Luxo silencioso · Sofisticação atemporal</div>
+          <div class="style-options">
+            <div class="style-opt" onclick="selectStyleOpt(this,'08','yes')"><div class="opt-dot"></div>Gostei muito</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'08','partial')"><div class="opt-dot"></div>Talvez</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'08','no')"><div class="opt-dot"></div>Não é meu estilo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estilo 09 -->
+      <div class="style-card" data-style="09">
+        <div class="style-img-wrap">
+          <img src="../../presentation/briefing-aptolab/assets/image9.png" alt="Urban Paulista" onerror="this.style.background='#E8F0E8';"/>
+          <div class="style-badge">09</div>
+        </div>
+        <div class="style-body">
+          <div class="style-name">Urban Paulista Contemporâneo</div>
+          <div class="style-tag">Hotel boutique paulistano</div>
+          <div class="style-options">
+            <div class="style-opt" onclick="selectStyleOpt(this,'09','yes')"><div class="opt-dot"></div>Gostei muito</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'09','partial')"><div class="opt-dot"></div>Talvez</div>
+            <div class="style-opt" onclick="selectStyleOpt(this,'09','no')"><div class="opt-dot"></div>Não é meu estilo</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="field-divider"></div>
+    <div class="notes-area">
+      <div class="notes-prompt"><i class="fas fa-pen"></i>Observações sobre estilo</div>
+      <div class="notes-hint">Referências de Pinterest, Instagram, hotéis, viagens ou qualquer inspiração visual.</div>
+      <textarea id="obs-estilo" placeholder="Cole links, descreva ambientes que te inspiram, mencione o que definitivamente NÃO quer..." rows="4"></textarea>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <button class="btn btn-prev" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Anterior</button>
+    <div class="nav-step-info">Passo 2 de 7</div>
+    <button class="btn btn-next" onclick="nextStep()">Próximo <i class="fas fa-arrow-right"></i></button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SEÇÃO 2 — PALETA DE CORES
+══════════════════════════════════════════════════════════════ -->
+<section class="form-section" id="section-2">
+  <div class="section-header">
+    <div class="section-icon"><i class="fas fa-palette"></i></div>
+    <div>
+      <div class="section-title">Bloco 2 — Paleta de Cores</div>
+      <div class="section-desc">Selecione as paletas que mais combinam com o seu estilo. Anote preferências específicas.</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="palette-grid">
+
+      <div class="palette-card" onclick="togglePalette(this)">
+        <div class="palette-check"><div class="check-box"></div><span class="palette-check-label">Selecionar esta paleta</span></div>
+        <div class="swatch-row">
+          <div class="swatch" style="background:#ECE4DB;"></div><div class="swatch" style="background:#CFC8BE;"></div>
+          <div class="swatch" style="background:#B8AB9C;"></div><div class="swatch" style="background:#C4A69B;"></div>
+          <div class="swatch" style="background:#BAB8A2;"></div>
+        </div>
+        <div class="palette-name">Tons Neutros e Quentes</div>
+        <div class="palette-desc">Porcelana, rosewood, stone linen — acolhedor, leve e atemporal.</div>
+        <input class="palette-note" type="text" placeholder="Observações / tom específico..." onclick="event.stopPropagation()"/>
+      </div>
+
+      <div class="palette-card" onclick="togglePalette(this)">
+        <div class="palette-check"><div class="check-box"></div><span class="palette-check-label">Selecionar esta paleta</span></div>
+        <div class="swatch-row">
+          <div class="swatch" style="background:#C28B6A;"></div><div class="swatch" style="background:#E7D9C8;"></div>
+          <div class="swatch" style="background:#DCC8B2;"></div><div class="swatch" style="background:#B6B49C;"></div>
+          <div class="swatch" style="background:#98A084;"></div>
+        </div>
+        <div class="palette-name">Mediterrâneo Natural</div>
+        <div class="palette-desc">Terracota, linho, areia e sage — calor, textura e vida mediterrânea.</div>
+        <input class="palette-note" type="text" placeholder="Observações / tom específico..." onclick="event.stopPropagation()"/>
+      </div>
+
+      <div class="palette-card" onclick="togglePalette(this)">
+        <div class="palette-check"><div class="check-box"></div><span class="palette-check-label">Selecionar esta paleta</span></div>
+        <div class="swatch-row">
+          <div class="swatch" style="background:#F5F5F5;"></div><div class="swatch" style="background:#E0E0E0;"></div>
+          <div class="swatch" style="background:#C8C8C8;"></div><div class="swatch" style="background:#B0B0B0;"></div>
+          <div class="swatch" style="background:#888888;"></div>
+        </div>
+        <div class="palette-name">Tons Frios e Minimalistas</div>
+        <div class="palette-desc">Cinza e branco — clareza visual, amplitude e leveza contemporânea.</div>
+        <input class="palette-note" type="text" placeholder="Observações / tom específico..." onclick="event.stopPropagation()"/>
+      </div>
+
+      <div class="palette-card" onclick="togglePalette(this)">
+        <div class="palette-check"><div class="check-box"></div><span class="palette-check-label">Selecionar esta paleta</span></div>
+        <div class="swatch-row">
+          <div class="swatch" style="background:#6B2737;"></div><div class="swatch" style="background:#8B4513;"></div>
+          <div class="swatch" style="background:#5C3317;"></div><div class="swatch" style="background:#1A0A14;"></div>
+          <div class="swatch" style="background:#D4A574;"></div>
+        </div>
+        <div class="palette-name">Tons Escuros e Sofisticados</div>
+        <div class="palette-desc">Vinho, marrom médio e preto profundo — drama e contraste marcante.</div>
+        <input class="palette-note" type="text" placeholder="Observações / tom específico..." onclick="event.stopPropagation()"/>
+      </div>
+
+      <div class="palette-card" onclick="togglePalette(this)">
+        <div class="palette-check"><div class="check-box"></div><span class="palette-check-label">Selecionar esta paleta</span></div>
+        <div class="swatch-row">
+          <div class="swatch" style="background:#667055;"></div><div class="swatch" style="background:#98A084;"></div>
+          <div class="swatch" style="background:#B6B49C;"></div><div class="swatch" style="background:#DCC8B2;"></div>
+          <div class="swatch" style="background:#E7D9C8;"></div>
+        </div>
+        <div class="palette-name">Verde Natural com Neutros</div>
+        <div class="palette-desc">Sage garden, olive mist e linho — biofilia, equilíbrio e serenidade.</div>
+        <input class="palette-note" type="text" placeholder="Observações / tom específico..." onclick="event.stopPropagation()"/>
+      </div>
+
+      <div class="palette-card" onclick="togglePalette(this)">
+        <div class="palette-check"><div class="check-box"></div><span class="palette-check-label">Selecionar esta paleta</span></div>
+        <div class="swatch-row">
+          <div class="swatch" style="background:#E8E0D0;"></div><div class="swatch" style="background:#D8D0C0;"></div>
+          <div class="swatch" style="background:#C8BEA8;"></div><div class="swatch" style="background:#B8AE98;"></div>
+          <div class="swatch" style="background:#A89E88;"></div>
+        </div>
+        <div class="palette-name">Monocromático Greige</div>
+        <div class="palette-desc">Greige e fendi — quiet luxury, harmonia tonal e sofisticação discreta.</div>
+        <input class="palette-note" type="text" placeholder="Observações / tom específico..." onclick="event.stopPropagation()"/>
+      </div>
+
+      <div class="palette-card" onclick="togglePalette(this)">
+        <div class="palette-check"><div class="check-box"></div><span class="palette-check-label">Selecionar esta paleta</span></div>
+        <div class="swatch-row">
+          <div class="swatch" style="background:#D7DFE8;"></div><div class="swatch" style="background:#7FA0C4;"></div>
+          <div class="swatch" style="background:#6C8AA2;"></div><div class="swatch" style="background:#534E4B;"></div>
+          <div class="swatch" style="background:#003B66;"></div>
+        </div>
+        <div class="palette-name">Azul Calmo e Sereno</div>
+        <div class="palette-desc">Powder blue, steel blue e navy — serenidade, confiança e sofisticação.</div>
+        <input class="palette-note" type="text" placeholder="Observações / tom específico..." onclick="event.stopPropagation()"/>
+      </div>
+
+      <div class="palette-card" onclick="togglePalette(this)">
+        <div class="palette-check"><div class="check-box"></div><span class="palette-check-label">Selecionar esta paleta</span></div>
+        <div class="swatch-row">
+          <div class="swatch" style="background:#F2E8E4;"></div><div class="swatch" style="background:#DEC8C8;"></div>
+          <div class="swatch" style="background:#C4B0C0;"></div><div class="swatch" style="background:#A8A0B0;"></div>
+          <div class="swatch" style="background:#D4B8A8;"></div>
+        </div>
+        <div class="palette-name">Blush e Lavanda Suave</div>
+        <div class="palette-desc">Rosa blush, lilás e periwinkle — romântico, delicado e acolhedor.</div>
+        <input class="palette-note" type="text" placeholder="Observações / tom específico..." onclick="event.stopPropagation()"/>
+      </div>
+
+      <div class="palette-card" onclick="togglePalette(this)">
+        <div class="palette-check"><div class="check-box"></div><span class="palette-check-label">Selecionar esta paleta</span></div>
+        <div class="swatch-row">
+          <div class="swatch" style="background:#C4714A;"></div><div class="swatch" style="background:#E7D9C8;"></div>
+          <div class="swatch" style="background:#98A084;"></div><div class="swatch" style="background:#667055;"></div>
+          <div class="swatch" style="background:#3D6B4A;"></div>
+        </div>
+        <div class="palette-name">Tropical Brasileiro</div>
+        <div class="palette-desc">Terracota, linho e verde mata — brasilidade, biofilia e resort boutique.</div>
+        <input class="palette-note" type="text" placeholder="Observações / tom específico..." onclick="event.stopPropagation()"/>
+      </div>
+
+    </div>
+  </div>
+  <div class="nav-bar">
+    <button class="btn btn-prev" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Anterior</button>
+    <div class="nav-step-info">Passo 3 de 7</div>
+    <button class="btn btn-next" onclick="nextStep()">Próximo <i class="fas fa-arrow-right"></i></button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SEÇÃO 3 — MATERIAIS E ACABAMENTOS
+══════════════════════════════════════════════════════════════ -->
+<section class="form-section" id="section-3">
+  <div class="section-header">
+    <div class="section-icon"><i class="fas fa-layer-group"></i></div>
+    <div>
+      <div class="section-title">Bloco 3 — Materiais e Acabamentos</div>
+      <div class="section-desc">Selecione os materiais que mais combinam com o seu estilo e projeto.</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="check-grid" id="materiais-grid">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"/><div class="check-box"></div>
+        <div><span class="check-label">Madeira clara / natural</span><span class="check-sub">Carvalho, freijó, nogueira clara</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"/><div class="check-box"></div>
+        <div><span class="check-label">Pedras naturais</span><span class="check-sub">Taj Mahal, Travertino, Limestone</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"/><div class="check-box"></div>
+        <div><span class="check-label">Cimento queimado</span><span class="check-sub">Pisos e paredes urbanas</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"/><div class="check-box"></div>
+        <div><span class="check-label">Metal preto fosco</span><span class="check-sub">Torneiras, puxadores, trilhos</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"/><div class="check-box"></div>
+        <div><span class="check-label">Metal dourado / bronze</span><span class="check-sub">Acabamentos sofisticados</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"/><div class="check-box"></div>
+        <div><span class="check-label">Vidro canelado</span><span class="check-sub">Portas, divisórias, armários</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"/><div class="check-box"></div>
+        <div><span class="check-label">Fibras naturais</span><span class="check-sub">Palha, rattan, bambu</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"/><div class="check-box"></div>
+        <div><span class="check-label">Tecidos naturais</span><span class="check-sub">Linho, algodão, bouclé</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"/><div class="check-box"></div>
+        <div><span class="check-label">Couro natural</span><span class="check-sub">Sofás, cadeiras, detalhes</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"/><div class="check-box"></div>
+        <div><span class="check-label">Madeira escura / nogueira</span><span class="check-sub">Grafite, carbono, nogueira</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"/><div class="check-box"></div>
+        <div><span class="check-label">Mármore / quartzito premium</span><span class="check-sub">Calacata, Perla Santana</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"/><div class="check-box"></div>
+        <div><span class="check-label">Cerâmica artesanal</span><span class="check-sub">Peças únicas, identidade</span></div>
+      </div>
+    </div>
+
+    <div class="field-divider"></div>
+    <div class="field-group">
+      <label class="field-label">Observações sobre materiais</label>
+      <textarea id="obs-materiais" placeholder="Materiais que aprecia ou que prefere evitar, marcas específicas, referências..." rows="3"></textarea>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <button class="btn btn-prev" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Anterior</button>
+    <div class="nav-step-info">Passo 4 de 7</div>
+    <button class="btn btn-next" onclick="nextStep()">Próximo <i class="fas fa-arrow-right"></i></button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SEÇÃO 4 — NÍVEL DE OUSADIA
+══════════════════════════════════════════════════════════════ -->
+<section class="form-section" id="section-4">
+  <div class="section-header">
+    <div class="section-icon"><i class="fas fa-sliders-h"></i></div>
+    <div>
+      <div class="section-title">Bloco 4 — Nível de Ousadia</div>
+      <div class="section-desc">Indique seu perfil estético. Projetos nos níveis 1–2 tendem a agradar mais inquilinos.</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="scale-wrap">
+      <div class="scale-track">
+        <div class="scale-btn" onclick="selectScale(1)" data-level="1">1</div>
+        <div class="scale-connector" id="sc-1"></div>
+        <div class="scale-btn" onclick="selectScale(2)" data-level="2">2</div>
+        <div class="scale-connector" id="sc-2"></div>
+        <div class="scale-btn" onclick="selectScale(3)" data-level="3">3</div>
+        <div class="scale-connector" id="sc-3"></div>
+        <div class="scale-btn" onclick="selectScale(4)" data-level="4">4</div>
+        <div class="scale-connector" id="sc-4"></div>
+        <div class="scale-btn" onclick="selectScale(5)" data-level="5">5</div>
+      </div>
+      <div class="scale-labels">
+        <div class="scale-label">Clássico<br/>Atemporal</div>
+        <div class="scale-label">Conservador<br/>Contemporâneo</div>
+        <div class="scale-label">Equilibrado</div>
+        <div class="scale-label">Contemporâneo<br/>Marcante</div>
+        <div class="scale-label">Autoral<br/>Marcante</div>
+      </div>
+    </div>
+
+    <div class="scale-cards">
+      <div class="scale-card" id="sc-card-1">
+        <div class="scale-card-num">Nível 1</div>
+        <div class="scale-card-title">Clássico / Atemporal</div>
+        <div class="scale-card-desc">Linhas tradicionais, paleta neutra. Agrada ao longo do tempo.</div>
+        <div class="scale-bar" style="width:20%;"></div>
+      </div>
+      <div class="scale-card" id="sc-card-2">
+        <div class="scale-card-num">Nível 2</div>
+        <div class="scale-card-title">Conservador Contemporâneo</div>
+        <div class="scale-card-desc">Base clássica com pequenos detalhes modernos.</div>
+        <div class="scale-bar" style="width:40%;"></div>
+      </div>
+      <div class="scale-card" id="sc-card-3">
+        <div class="scale-card-num">Nível 3</div>
+        <div class="scale-card-title">Equilibrado</div>
+        <div class="scale-card-desc">Mistura harmoniosa entre clássico e contemporâneo.</div>
+        <div class="scale-bar" style="width:60%;"></div>
+      </div>
+      <div class="scale-card" id="sc-card-4">
+        <div class="scale-card-num">Nível 4</div>
+        <div class="scale-card-title">Contemporâneo Marcante</div>
+        <div class="scale-card-desc">Escolhas ousadas de materiais e composição.</div>
+        <div class="scale-bar" style="width:80%;"></div>
+      </div>
+      <div class="scale-card" id="sc-card-5">
+        <div class="scale-card-num">Nível 5</div>
+        <div class="scale-card-title">Autoral / Marcante</div>
+        <div class="scale-card-desc">Projeto com assinatura única e identidade forte.</div>
+        <div class="scale-bar" style="width:100%;"></div>
+      </div>
+    </div>
+
+    <div class="field-divider"></div>
+    <div class="field-group">
+      <label class="field-label">Observações sobre estética</label>
+      <textarea id="obs-ousadia" placeholder="Descreva sua visão estética, o que te inspira, o que definitivamente não quer..." rows="3"></textarea>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <button class="btn btn-prev" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Anterior</button>
+    <div class="nav-step-info">Passo 5 de 7</div>
+    <button class="btn btn-next" onclick="nextStep()">Próximo <i class="fas fa-arrow-right"></i></button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SEÇÃO 5 — ESCOPO DE OBRA
+══════════════════════════════════════════════════════════════ -->
+<section class="form-section" id="section-5">
+  <div class="section-header">
+    <div class="section-icon"><i class="fas fa-clipboard-list"></i></div>
+    <div>
+      <div class="section-title">Escopo de Obra</div>
+      <div class="section-desc">Indique o que deseja manter ou trocar em cada ambiente. Use o campo de observações para detalhes.</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <!-- BANHEIRO -->
+    <div class="scope-section-title"><i class="fas fa-bath"></i>Banheiro(s)</div>
+    <table class="scope-table">
+      <thead><tr><th>Item</th><th>Manter</th><th>Trocar</th><th>Observações</th></tr></thead>
+      <tbody id="scope-banheiro">
+        <tr><td>Revestimento de piso</td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-piso','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-piso','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Revestimento de parede</td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-parede','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-parede','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Forro / Teto</td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-forro','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-forro','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Iluminação</td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-ilum','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-ilum','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Marcenaria</td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-marc','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-marc','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Box</td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-box','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-box','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Espelho</td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-esp','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-esp','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Marmoraria / Bancada</td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-marmo','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-marmo','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Louças e metais</td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-loucas','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'banheiro-loucas','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+      </tbody>
+    </table>
+
+    <!-- COZINHA -->
+    <div class="scope-section-title" style="margin-top:1.2rem;"><i class="fas fa-utensils"></i>Cozinha</div>
+    <table class="scope-table">
+      <thead><tr><th>Item</th><th>Manter</th><th>Trocar</th><th>Observações</th></tr></thead>
+      <tbody>
+        <tr><td>Revestimento de piso</td><td><div class="scope-radio" onclick="scopeSelect(this,'coz-piso','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'coz-piso','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Revestimento de parede</td><td><div class="scope-radio" onclick="scopeSelect(this,'coz-parede','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'coz-parede','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Iluminação</td><td><div class="scope-radio" onclick="scopeSelect(this,'coz-ilum','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'coz-ilum','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Marcenaria</td><td><div class="scope-radio" onclick="scopeSelect(this,'coz-marc','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'coz-marc','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Bancada / Marmoraria</td><td><div class="scope-radio" onclick="scopeSelect(this,'coz-banc','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'coz-banc','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Pia e torneira</td><td><div class="scope-radio" onclick="scopeSelect(this,'coz-pia','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'coz-pia','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Eletros embutidos</td><td><div class="scope-radio" onclick="scopeSelect(this,'coz-eletros','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'coz-eletros','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+      </tbody>
+    </table>
+
+    <!-- ÁREA SOCIAL -->
+    <div class="scope-section-title" style="margin-top:1.2rem;"><i class="fas fa-couch"></i>Área Social (Estar / Jantar)</div>
+    <table class="scope-table">
+      <thead><tr><th>Item</th><th>Manter</th><th>Trocar</th><th>Observações</th></tr></thead>
+      <tbody>
+        <tr><td>Piso</td><td><div class="scope-radio" onclick="scopeSelect(this,'social-piso','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'social-piso','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Pintura / Parede</td><td><div class="scope-radio" onclick="scopeSelect(this,'social-parede','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'social-parede','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Iluminação</td><td><div class="scope-radio" onclick="scopeSelect(this,'social-ilum','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'social-ilum','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Marcenaria (Painel TV / Estante)</td><td><div class="scope-radio" onclick="scopeSelect(this,'social-marc','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'social-marc','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Ar-condicionado</td><td><div class="scope-radio" onclick="scopeSelect(this,'social-ar','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect(this,'social-ar','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+      </tbody>
+    </table>
+
+    <!-- DORMITÓRIOS -->
+    <div class="scope-section-title" style="margin-top:1.2rem;"><i class="fas fa-bed"></i>Dormitórios</div>
+    <table class="scope-table">
+      <thead><tr><th>Item</th><th>Manter</th><th>Reformar</th><th>Trocar / Novo</th><th>Observações</th></tr></thead>
+      <tbody>
+        <tr><td>Guarda-roupa</td><td><div class="scope-radio" onclick="scopeSelect3(this,'dorm-guarda','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect3(this,'dorm-guarda','reformar')"></div></td><td><div class="scope-radio" onclick="scopeSelect3(this,'dorm-guarda','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Piso (Vinílico / Outro)</td><td><div class="scope-radio" onclick="scopeSelect3(this,'dorm-piso','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect3(this,'dorm-piso','reformar')"></div></td><td><div class="scope-radio" onclick="scopeSelect3(this,'dorm-piso','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Pintura</td><td><div class="scope-radio" onclick="scopeSelect3(this,'dorm-pintura','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect3(this,'dorm-pintura','reformar')"></div></td><td><div class="scope-radio" onclick="scopeSelect3(this,'dorm-pintura','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Iluminação</td><td><div class="scope-radio" onclick="scopeSelect3(this,'dorm-ilum','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect3(this,'dorm-ilum','reformar')"></div></td><td><div class="scope-radio" onclick="scopeSelect3(this,'dorm-ilum','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+        <tr><td>Ar-condicionado</td><td><div class="scope-radio" onclick="scopeSelect3(this,'dorm-ar','manter')"></div></td><td><div class="scope-radio" onclick="scopeSelect3(this,'dorm-ar','reformar')"></div></td><td><div class="scope-radio" onclick="scopeSelect3(this,'dorm-ar','trocar')"></div></td><td><input class="scope-obs" type="text" placeholder="Observação..."/></td></tr>
+      </tbody>
+    </table>
+
+    <div class="field-divider"></div>
+    <div class="field-row">
+      <div class="field-group">
+        <label class="field-label">Ambientes prioritários</label>
+        <textarea id="prioridades" placeholder="Onde deseja investir mais..." rows="2"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Ambientes que podem ser mantidos</label>
+        <textarea id="manter-ambientes" placeholder="O que pode ficar como está..." rows="2"></textarea>
+      </div>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <button class="btn btn-prev" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Anterior</button>
+    <div class="nav-step-info">Passo 6 de 7</div>
+    <button class="btn btn-next" onclick="nextStep()">Próximo <i class="fas fa-arrow-right"></i></button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SEÇÃO 6 — CONSIDERAÇÕES FINAIS
+══════════════════════════════════════════════════════════════ -->
+<section class="form-section" id="section-6">
+  <div class="section-header">
+    <div class="section-icon"><i class="fas fa-pen-alt"></i></div>
+    <div>
+      <div class="section-title">Considerações Finais</div>
+      <div class="section-desc">Use este espaço para registrar tudo que não foi contemplado nas perguntas anteriores.</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="notes-area" style="margin-bottom:1.2rem;">
+      <div class="notes-prompt"><i class="fas fa-heart"></i>O que você mais valoriza em um ambiente?</div>
+      <div class="notes-hint">Conforto, estética, funcionalidade, silêncio visual, sensação de aconchego...</div>
+      <textarea id="valoriza" placeholder="Descreva o que é mais importante para você no projeto..." rows="3"></textarea>
+    </div>
+
+    <div class="notes-area" style="margin-bottom:1.2rem;">
+      <div class="notes-prompt"><i class="fas fa-ban"></i>O que definitivamente NÃO quer no projeto?</div>
+      <div class="notes-hint">Estilos, cores, materiais ou elementos que devem ser evitados.</div>
+      <textarea id="nao-quer" placeholder="Liste o que deve ser evitado..." rows="3"></textarea>
+    </div>
+
+    <div class="notes-area" style="margin-bottom:1.2rem;">
+      <div class="notes-prompt"><i class="fas fa-clock"></i>Prazo e expectativas de entrega</div>
+      <div class="notes-hint">Data desejada, flexibilidade, prioridades de execução por ambiente.</div>
+      <textarea id="prazo" placeholder="Ex: Gostaria de concluir até dezembro, prioridade para o quarto..." rows="2"></textarea>
+    </div>
+
+    <div class="notes-area" style="margin-bottom:1.2rem;">
+      <div class="notes-prompt"><i class="fas fa-lightbulb"></i>Referências, inspirações e dúvidas</div>
+      <div class="notes-hint">Links de Pinterest/Instagram, hotéis, restaurantes, viagens ou qualquer ideia.</div>
+      <textarea id="referencias" placeholder="Cole links, descreva lugares que te inspiram, mencione dúvidas..." rows="4"></textarea>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Orçamento estimado (opcional)</label>
+      <div class="radio-group" id="orcamento">
+        <div class="radio-item" onclick="selectRadio('orcamento', this)">
+          <input type="radio" name="orcamento" value="ate15k"/><div class="radio-dot"></div>
+          <span class="radio-label">Até R$ 15 mil</span>
+        </div>
+        <div class="radio-item" onclick="selectRadio('orcamento', this)">
+          <input type="radio" name="orcamento" value="15-30k"/><div class="radio-dot"></div>
+          <span class="radio-label">R$ 15–30 mil</span>
+        </div>
+        <div class="radio-item" onclick="selectRadio('orcamento', this)">
+          <input type="radio" name="orcamento" value="30-60k"/><div class="radio-dot"></div>
+          <span class="radio-label">R$ 30–60 mil</span>
+        </div>
+        <div class="radio-item" onclick="selectRadio('orcamento', this)">
+          <input type="radio" name="orcamento" value="60k+"/><div class="radio-dot"></div>
+          <span class="radio-label">Acima de R$ 60 mil</span>
+        </div>
+        <div class="radio-item" onclick="selectRadio('orcamento', this)">
+          <input type="radio" name="orcamento" value="nao-definido"/><div class="radio-dot"></div>
+          <span class="radio-label">Ainda não definido</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Como nos conheceu?</label>
+      <div class="radio-group" id="como-conheceu">
+        <div class="radio-item" onclick="selectRadio('como-conheceu', this)">
+          <input type="radio" name="como" value="instagram"/><div class="radio-dot"></div>
+          <span class="radio-label">Instagram</span>
+        </div>
+        <div class="radio-item" onclick="selectRadio('como-conheceu', this)">
+          <input type="radio" name="como" value="indicacao"/><div class="radio-dot"></div>
+          <span class="radio-label">Indicação</span>
+        </div>
+        <div class="radio-item" onclick="selectRadio('como-conheceu', this)">
+          <input type="radio" name="como" value="google"/><div class="radio-dot"></div>
+          <span class="radio-label">Google</span>
+        </div>
+        <div class="radio-item" onclick="selectRadio('como-conheceu', this)">
+          <input type="radio" name="como" value="outro"/><div class="radio-dot"></div>
+          <span class="radio-label">Outro</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="nav-bar">
+    <button class="btn btn-prev" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Anterior</button>
+    <div class="nav-step-info">Passo 7 de 7</div>
+    <button class="btn btn-submit" onclick="submitForm()"><i class="fas fa-paper-plane"></i> Enviar Briefing</button>
+  </div>
+</section>
+
+<!-- SUCCESS -->
+<div class="success-screen" id="successScreen">
+  <div class="success-icon"><i class="fas fa-check"></i></div>
+  <div class="success-title">Briefing enviado com sucesso!</div>
+  <div class="success-desc">Obrigado pela confiança. Nossa equipe vai analisar cada detalhe do seu briefing e entrar em contato em até 24 horas úteis.</div>
+  <div class="success-steps">
+    <div class="success-step">
+      <div class="success-step-num">01</div>
+      <div class="success-step-text">Análise do briefing em até 24h</div>
+    </div>
+    <div class="success-step">
+      <div class="success-step-num">02</div>
+      <div class="success-step-text">Reunião de alinhamento</div>
+    </div>
+    <div class="success-step">
+      <div class="success-step-num">03</div>
+      <div class="success-step-text">Proposta personalizada</div>
+    </div>
+    <div class="success-step">
+      <div class="success-step-num">04</div>
+      <div class="success-step-text">Início do projeto</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────────────────
+let currentStep = 0;
+const totalSteps = 7;
+const styleSelections = {};
+let scaleValue = null;
+const scopeSelections = {};
+
+// ── NAVIGATION ─────────────────────────────────────────────────────────────
+function goToStep(step) {
+  document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('section-' + step);
+  if (target) {
+    target.classList.add('active');
+    currentStep = step;
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function nextStep() {
+  if (currentStep < totalSteps - 1) {
+    goToStep(currentStep + 1);
+  }
+}
+
+function prevStep() {
+  if (currentStep > 0) {
+    goToStep(currentStep - 1);
+  }
+}
+
+function updateProgress() {
+  document.querySelectorAll('.step-item').forEach((item, i) => {
+    item.classList.remove('active', 'done');
+    if (i === currentStep) item.classList.add('active');
+    else if (i < currentStep) item.classList.add('done');
+  });
+  for (let i = 0; i < totalSteps - 1; i++) {
+    const line = document.getElementById('line-' + i);
+    if (line) {
+      line.classList.toggle('done', i < currentStep);
+    }
+  }
+}
+
+// ── RADIO BUTTONS ──────────────────────────────────────────────────────────
+function selectRadio(groupId, el) {
+  const group = document.getElementById(groupId);
+  if (!group) return;
+  group.querySelectorAll('.radio-item').forEach(item => item.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ── CHECKBOXES ─────────────────────────────────────────────────────────────
+function toggleCheck(el) {
+  el.classList.toggle('selected');
+  const cb = el.querySelector('input[type="checkbox"]');
+  if (cb) cb.checked = el.classList.contains('selected');
+}
+
+// ── STYLE SELECTION ────────────────────────────────────────────────────────
+function selectStyleOpt(optEl, styleId, type) {
+  const card = optEl.closest('.style-card');
+  const opts = card.querySelectorAll('.style-opt');
+  opts.forEach(o => {
+    o.classList.remove('active-opt', 'active-partial', 'active-no');
+  });
+  card.classList.remove('selected', 'partial', 'rejected');
+
+  if (type === 'yes') {
+    optEl.classList.add('active-opt');
+    card.classList.add('selected');
+  } else if (type === 'partial') {
+    optEl.classList.add('active-partial');
+    card.classList.add('partial');
+  } else {
+    optEl.classList.add('active-no');
+    card.classList.add('rejected');
+  }
+  styleSelections[styleId] = type;
+}
+
+// ── PALETTE TOGGLE ─────────────────────────────────────────────────────────
+function togglePalette(el) {
+  el.classList.toggle('selected');
+}
+
+// ── SCALE ──────────────────────────────────────────────────────────────────
+function selectScale(level) {
+  scaleValue = level;
+  document.querySelectorAll('.scale-btn').forEach(btn => {
+    btn.classList.toggle('selected', parseInt(btn.dataset.level) === level);
+  });
+  for (let i = 1; i <= 4; i++) {
+    const conn = document.getElementById('sc-' + i);
+    if (conn) conn.classList.toggle('filled', i < level);
+  }
+  document.querySelectorAll('.scale-card').forEach((card, i) => {
+    card.classList.toggle('selected', i + 1 === level);
+  });
+}
+
+// ── SCOPE RADIO (2 options) ────────────────────────────────────────────────
+function scopeSelect(el, key, value) {
+  const row = el.closest('tr');
+  const radios = row.querySelectorAll('.scope-radio');
+  radios.forEach(r => r.classList.remove('checked'));
+  el.classList.add('checked');
+  scopeSelections[key] = value;
+}
+
+// ── SCOPE RADIO (3 options) ────────────────────────────────────────────────
+function scopeSelect3(el, key, value) {
+  const row = el.closest('tr');
+  const radios = row.querySelectorAll('.scope-radio');
+  radios.forEach(r => r.classList.remove('checked'));
+  el.classList.add('checked');
+  scopeSelections[key] = value;
+}
+
+// ── SUBMIT ─────────────────────────────────────────────────────────────────
+function submitForm() {
+  // Validação básica
+  const nome = document.getElementById('nome').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const whatsapp = document.getElementById('whatsapp').value.trim();
+
+  if (!nome) { alert('Por favor, informe seu nome completo.'); document.getElementById('nome').focus(); return; }
+  if (!email || !email.includes('@')) { alert('Por favor, informe um e-mail válido.'); document.getElementById('email').focus(); return; }
+  if (!whatsapp) { alert('Por favor, informe seu WhatsApp.'); document.getElementById('whatsapp').focus(); return; }
+
+  // Coletar dados
+  const formData = {
+    contato: {
+      nome, email, whatsapp,
+      endereco: document.getElementById('endereco').value,
+      bairro: document.getElementById('bairro').value,
+      cidade: document.getElementById('cidade').value,
+      metragem: document.getElementById('metragem').value,
+      dormitorios: document.getElementById('dormitorios').value,
+      suites: document.getElementById('suites').value,
+      condominio: document.getElementById('condominio').value,
+    },
+    estilos: styleSelections,
+    escala_ousadia: scaleValue,
+    escopo: scopeSelections,
+    observacoes: {
+      estilo: document.getElementById('obs-estilo').value,
+      materiais: document.getElementById('obs-materiais').value,
+      ousadia: document.getElementById('obs-ousadia').value,
+      valoriza: document.getElementById('valoriza').value,
+      nao_quer: document.getElementById('nao-quer').value,
+      prazo: document.getElementById('prazo').value,
+      referencias: document.getElementById('referencias').value,
+    },
+    timestamp: new Date().toISOString()
+  };
+
+  console.log('Briefing AptoLab Studio:', JSON.stringify(formData, null, 2));
+
+  // Mostrar sucesso
+  document.querySelectorAll('.form-section').forEach(s => s.style.display = 'none');
+  document.getElementById('successScreen').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+updateProgress();
+</script>
+</body>
+</html>
